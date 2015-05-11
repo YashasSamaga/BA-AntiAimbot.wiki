@@ -17,6 +17,7 @@ Gets a player's weapon profile
 * backward_shot_warns is then number of times the player was detected for backward shots with the given weapon
 
 **Returns:**Returns 1 if an invalid weapon id is passed else returns 0
+
 **Remarks:**No checks are done of playerid, passing an invalid playerid may crash the server
 
 ### ResetPlayerWeaponProfile
@@ -29,6 +30,7 @@ Resets a player's profile for a particular weapon
 * weaponid is the id of the weapon whose profile must be reset
 
 **Returns:**Returns 1 if an invalid weapon id is passed else returns 0
+
 **Remarks:**No checks are done of playerid, passing an invalid playerid may crash the server
 
 ### GetPlayerProfile
@@ -47,6 +49,7 @@ Gets a player's overall profile
 * backward_shot_warns is then number of times the player was detected for backward shots with with all weapons
 
 **Returns:**Does not return any specific value
+
 **Remarks:**No checks are done of playerid, passing an invalid playerid may crash the server
 
 ### ResetPlayerProfile
@@ -58,6 +61,7 @@ Resets all weapon profiles
 * playerid is the id of the player whose profile must be reset
 
 **Returns:**Does not return any specific value
+
 **Remarks:**No checks are done of playerid, passing an invalid playerid may crash the server
 
 **Example Code showing how these functions can be used.**
@@ -128,6 +132,7 @@ Set the player flags
 * flags is the integer after setting the appropriate bits
 
 **Returns:**Does not return any specific value
+
 **Remarks:**No checks are done of playerid, passing an invalid playerid may crash the server
 
 **List of all player flags:**
@@ -163,6 +168,7 @@ Returns the player flags
 * flags is the variable where the flags have to be copied to
 
 **Returns:**Does not return any specific value
+
 **Remarks:**No checks are done of playerid, passing an invalid playerid may crash the server
 
 ###ResetPlayerFlags
@@ -173,4 +179,5 @@ Set the player flags to default flags
 * playerid is the id of the player whose flags must be set to default
 [/LIST]
 **Returns:**Does not return any specific value
+
 **Remarks:**No checks are done of playerid, passing an invalid playerid may crash the server
