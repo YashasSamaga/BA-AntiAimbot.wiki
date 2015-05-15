@@ -16,11 +16,14 @@ BUSTAIM_MAX_PING | 400 by default | The checks are done only if the player has a
 BUSTAIM_SKIP_WEAPON_IDS	| Minigun(38) by default | List of blacklisted weapons ids where each id is delimited by a comma.Checks won't be done if a player is using any weapon which has been blacklisted.
 BUSTAIM_DEFAULT_PLAYER_FLAGS | Will perform all available checks on the player | Refer SetPlayerFlags for more information
 BUSTAIM_MAX_CONTINOUS_SHOTS | 10 by default | Number of shots that must hit a player moving player continuously before BustAim issues a warning.
-BUSTAIM_OUT_OF_RANGE_PROBES | 3 by default | How many times a player can shoot another player continuously who is out of the weapon's range.
-BUSTAIM_PROAIM_TELEPORT_PROBES | 3 by default | Number of times a player can teleport another player to shoot before BustAim issues a warning.
+BUSTAIM_OUT_OF_RANGE_PROBES | 5 by default | How many times a player can shoot another player continuously who is out of the weapon's range.
+BUSTAIM_PROAIM_TELEPORT_PROBES | 5 by default | Number of times a player can teleport another player to shoot before BustAim issues a warning.
 MIN_DIST_FOR_TELEPORT_CHECKS | 5 SA Units | The players have to be MIN_DIST_FOR_TELEPORT_CHECKS apart for Teleport Checks to be done.
 MAX_B2V_DEVIATION | 5 SA Units | If the distance between the bullet hit position and the affected player is larger than this limit then it will be counted as a teleport
 BUSTAIM_BACKWARD_SHOTS_PROBES | 3 by default | Number of times a player should shoot a player who is behind him before BustAim issues a warning.
-BUSTAIM_RANDOM_AIM_PROBES | 3 by default | Number of times a player can shoot without aiming before BustAim issues a warning.
+BUSTAIM_RANDOM_AIM_PROBES | 5 by default | Number of times a player can shoot without aiming before BustAim issues a warning.
 MIN_DIST_FOR_AIM_CHECKS	| 5 SA Units | The players have to be MIN_DIST_FOR_AIM_CHECKS apart for Random Aim Checks to be done.
 BUSTAIM_PLAYER_SPHERE_RADIUS | 2 SA Units | The radius of a virtual sphere around which if a player shoots is a valid shoot.
+BUSTAIM_WSTATS_SHOTS | 3 | Number of shot information that must be stored before issuing a warning(WSTATS is supported only for Teleport,Aim and Range Warnings)
+BUSTAIM_DISABLE_PROFILING | NOT DEFINED | Will disable shots profiling 
+BUSTAIM_DISABLE_WSTATS | NOT DEFINED | Will disable shot information recording before issuing a warning(WSTATS is supported only for Teleport,Aim and Range Warnings)
