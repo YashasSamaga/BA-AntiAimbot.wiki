@@ -121,6 +121,69 @@ COMMAND:wreset(playerid,params[])
 ```
 
 ## Supplementary Functions
+### GetAimStats
+Gets last recorded Aim Warning Stats
+
+**Definition:**BustAim::GetAimStats(playerid,Float:arr[],sz = sizeof(arr))
+
+**Parameters:**
+* playerid is the id of the player whose warning stats are needed
+* arr where the warning stats must be saved
+* sz the sizeof arr
+
+**Returns:**Does not return any specific value
+
+**Remarks:**Every player is enclosed in a virtual sphere of radius BUSTAIM_PLAYER_SPHERE_RADIUS.This function gives the perpendicular distance between the line of shot and the victim.
+
+Greater this value , higher is the probability of the player using aimbot.
+Ideal range is around 2 GTA SA Units.
+
+**See Also**:See OnPlayerSuspectedForAimbot Callback example to know how to use
+
+### GetTeleportStats
+Gets last recorded Teleport Warning Stats
+
+**Definition:**BustAim::GetTeleportStats(playerid,Float:arr[],sz = sizeof(arr))
+
+**Parameters:**
+* playerid is the id of the player whose warning stats are needed
+* arr where the warning stats must be saved
+* sz the sizeof arr
+
+**Returns:**Does not return any specific value
+
+**Remarks:**Gives distance between the bullet hit position and the victim for the last few shots for which the warning was triggered
+
+Greater this value , higher is the probability of the player using proaim.
+Anything above 50, I would recommend a direct ban for proaim. The warning is triggered when this number turns out to be more than MAX_B2V_DEVIATION.
+
+**See Also:**See OnPlayerSuspectedForAimbot Callback example to know how to use
+
+### GetRangeStats
+Gets last recorded Range Warning Stats
+
+**Definition:**BustAim::GetRangeStats(playerid,Float:arr[],sz = sizeof(arr))
+
+**Parameters:**
+* playerid is the id of the player whose warning stats are needed
+* arr where the warning stats must be saved
+* sz the sizeof arr
+
+**Returns:**Does not return any specific value
+
+**Remarks:**Gives the distance between two players for last few shots for which Range Warning for triggered
+
+**See Also:**See OnPlayerSuspectedForAimbot Callback example to know how to use
+
+### GetNormalWeaponRange
+Gives the normal firing range for the given weapon
+
+**Definition:**BustAim::GetNormalWeaponRange(weaponid)
+
+**Parameters:**
+* weaponid of the weapon whose normal firing range is required
+
+**Returns:**Does not return any specific value
 
 ### SetPlayerFlags 
 Set the player flags
