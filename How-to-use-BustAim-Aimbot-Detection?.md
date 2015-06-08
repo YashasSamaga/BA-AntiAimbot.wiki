@@ -69,32 +69,43 @@ if(warnings & WARNING_RANDOM_AIM && warnings & WARNING_PROAIM_TELEPORT)
 ```
 public OnPlayerSuspectedForAimbot(playerid,hitid,weaponid,warnings)
 {
-	new str[144],nme[MAX_PLAYER_NAME],wname[32];
+	new str[144],nme[MAX_PLAYER_NAME],wname[32],Float:Wstats[BUSTAIM_WSTATS_SHOTS];
+	
+	ids[playerid]++;
 	GetPlayerName(playerid,nme,sizeof(nme));
 	GetWeaponName(weaponid,wname,sizeof(wname));
- 	if(warnings & WARNING_OUT_OF_RANGE_SHOT)
+	if(warnings & WARNING_OUT_OF_RANGE_SHOT)
 	{
-	        format(str,256,"%s(%d) fired shots from a distance greater than the %s's fire range.",nme,playerid,wname);
+	    format(str,256,"[%d]%s(%d) fired shots from a distance greater than the %s's fire range(Normal Range:%f)",ids[playerid],nme,playerid,wname,BustAim::GetNormalWeaponRange(weaponid));
+		SendClientMessageToAll(-1,str);
+		BustAim::GetRangeStats(playerid,Wstats);
+		format(str,256,"Shooter to Victim Distance(SA Units): 1)%f 2)%f 3)%f",Wstats[0],Wstats[1],Wstats[2]);
 		SendClientMessageToAll(-1,str);
 	}
 	if(warnings & WARNING_PROAIM_TELEPORT)
 	{
-	        format(str,256,"%s(%d) is using proaim (Teleport Detected)",nme,playerid);
+	    format(str,256,"[%d]%s(%d) is using proaim (Teleport Detected)",ids[playerid],nme,playerid);
+		SendClientMessageToAll(-1,str);
+		BustAim::GetTeleportStats(playerid,Wstats);
+		format(str,256,"Bullet to Victim Distance(SA Units): 1)%f 2)%f 3)%f",Wstats[0],Wstats[1],Wstats[2]);
 		SendClientMessageToAll(-1,str);
 	}
 	if(warnings & WARNING_RANDOM_AIM)
 	{
-	        format(str,256,"%s(%d) is suspected to be using aimbot(Hit with Random Aim with %s)",nme,playerid,wname);
+	    format(str,256,"[%d]%s(%d) is suspected to be using aimbot(Hit with Random Aim with %s)",ids[playerid],nme,playerid,wname);
+		SendClientMessageToAll(-1,str);
+		BustAim::GetRandomAimStats(playerid,Wstats);
+		format(str,256,"Random Aim Offsets: 1)%f 2)%f 3)%f",Wstats[0],Wstats[1],Wstats[2]);
 		SendClientMessageToAll(-1,str);
 	}
 	if(warnings & WARNING_BACKWARD_SHOT)
 	{
-	        format(str,256,"%s(%d) shot a player behind him with %s.",nme,playerid,wname);
+	    format(str,256,"[%d]%s(%d) shot a player behind him with %s.",ids[playerid],nme,playerid,wname);
 		SendClientMessageToAll(-1,str);
 	}
 	if(warnings & WARNING_CONTINOUS_SHOTS)
 	{
-	       format(str,256,"%s(%d) has fired 10 shots continously with %s(%d)",nme,playerid,wname,weaponid);
+	    format(str,256,"[%d]%s(%d) has fired 10 shots continously with %s(%d)",ids[playerid],nme,playerid,wname,weaponid);
 		SendClientMessageToAll(-1,str);
 	}
 	return 0;
