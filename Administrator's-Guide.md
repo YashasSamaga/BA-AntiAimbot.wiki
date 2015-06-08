@@ -1,5 +1,5 @@
 ## Administrator's Guide
-BustAim is designed to work with online administrators.It is never safe to ban a player based on warnings triggered by the server.BustAim will only help administrators by providing warnings when it suspects of a player to be using aimbot.It also provides profiling functions which will give further information about the player.
+BustAim is designed to work with online administrators.It is never safe to allow a server to ban a player based on warnings.There should be an administrator to confirm it.BustAim will only help administrators by providing warnings when it suspects of a player to be using aimbot.It also provides profiling functions which will give further information about the player.
 
 There are 5 types of warnings currently supported out of which only 4 are genuine warnings.The Continous Shot warning is only to back up BustAim's claims since it is very likely that a player using an aimbot will be able to shoot bullets that hit a player continuously.
 
