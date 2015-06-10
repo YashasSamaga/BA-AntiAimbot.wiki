@@ -27,3 +27,14 @@ BUSTAIM_PLAYER_SPHERE_RADIUS | 2 SA Units | The radius of a virtual sphere aroun
 BUSTAIM_WSTATS_SHOTS | 3 | Number of shot information that must be stored before issuing a warning(WSTATS is supported only for Teleport,Aim and Range Warnings)
 BUSTAIM_DISABLE_PROFILING | NOT DEFINED | Will disable shots profiling 
 BUSTAIM_DISABLE_WSTATS | NOT DEFINED | Will disable shot information recording before issuing a warning(WSTATS is supported only for Teleport,Aim and Range Warnings)
+BUSTAIM_IS_PAUSED_FUNCTION | NOT DEFINED | If you already have a AFK detection system, then set this define to the function name which tells if a player is AFK or not.
+
+**Examples:**
+
+```#define BUSTAIM_IS_PAUSED_FUNCTION IsPlayerPaused
+#define BUSTAIM_MAX_PING 500
+#define BUSTAIM_SKIP_WEAPON_IDS 38,37,36
+
+#include <BustAim>
+```
+Make sure that you define the settings before including BustAim.
