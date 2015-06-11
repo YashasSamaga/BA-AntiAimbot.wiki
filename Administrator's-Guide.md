@@ -7,19 +7,19 @@ There are 5 types of warnings currently supported out of which only 4 are genuin
 
 When BustAim triggers a warning, it means that there is something unusual with the player for whom the warning was triggered.You have to immediately spectate the player and watch for signs for possible aimbot.Try checking if the player is desynced or is lagging heavily.If he is desynced or lagging heavily then kick the player.
 
-A common mistake which administrators make is banning the player if the bullets deviate their normal straight line path. Remember that bullets can deviate from the gun when a player shoots.This happens due to lagcomp and is NOT aimbot.Of course, if it happens when lagcomp is disabled then the player could be using an aimbot.
+A common mistake which administrators make is banning the player if the bullets deviate from their normal straight line path. Remember that bullets can deviate from the gun when a player shoots.This happens due to lagcomp and is NOT aimbot.Of course, if it happens when lagcomp is disabled then the player could be using an aimbot.
 
 If the player who has been suspected has a ping above 200 or so then you might sometimes observe the player shooting another player backwards (even this happens due to lagcomp).This doesn't necessarily mean that he is using aimbot.Shooting a player who is behind him is possible using proaim.If you see a player shooting another player who is behind him or receive a Backward Shot warning, you should expect a proaim teleport warning within few seconds or minutes.Proaim teleport warnings are accurate.
 
-Do not take action when you see a warning.Wait for some more time because if a player is really using an aimbot, the there is a high chance that the warnings will be triggered again.The warnings might as well get spammed.
+Do not take action when you see a warning.Wait for some more time because if a player is really using an aimbot, then there is a high chance that the warnings will be triggered again.The warnings might as well get spammed.
 
-Also note that BustAim doesn't detect all types of aimbots.It can detect only proaim and few other aimbots which trigger random aim warnings.It cannot detect Skin Aimbot and other similar aimbots.
+Also note that BustAim doesn't detect all types of aimbots.It can detect only proaim and few other aimbots which trigger random aim warnings.It cannot detect Skin Aimbot and other similar aimbots.But the continous shots warning and the profiling functions will help you deal with those players.
 
 **How to interpret WSTATS?**
 
 Warning Stats, WSTATS, is a BustAim Feature which packs and sends some additional information about the warning which was triggered.
 
-Range Stats gives you the distance b/w the shooter and the victim for the last 3 shots when the warning was triggered.If your owner(scripter) is good he will probably add the normal weapon range before sending the wstats message which will help to see how off the distances are.
+Range Stats gives you the distance b/w the shooter and the victim for the last 3 shots when the warning was triggered.You can ask your owner to add the normal range along with this warning so that you'll have something to compare with.
 
 Teleport Stats gives you Bullet to Victim Distance.If a bullet hits a player then you would expect that the bullet's hit co-ordinates should coincide with the victim's position or at least be close to each other.But this is not true always.If a player uses proaim then this distance offset can range from 10 to even hundreds of units.When a player shoots another player using proaim, the victim is teleported in front of the shooters screen to shoot.So the bullet actually stops at the teleported position of the player.Using the bullet's stop position and comparing it with the victim's actual position we can find out if a player is using proaim.
 
