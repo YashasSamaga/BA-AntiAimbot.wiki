@@ -1,26 +1,19 @@
 #How to use BustAim Aimbot Detection?
-BustAim provides a callback "OnPlayerSuspectedForAimbot" which is called when BustAim feels that the player has aimbot.BustAim will trigger the callback when any of the warnings which are listed below exceed their detection probes.
+BustAim provides a callback "OnPlayerSuspectedForAimbot" which is called when BustAim suspects a player to be using an aimbot. 
 
-* WARNING_OUT_OF_RANGE_SHOT
-* WARNING_RANDOM_AIM
-* WARNING_BACKWARD_SHOT
-* WARNING_CONTINOUS_SHOTS
-* WARNING_PROAIM_TELEPORT
+ In the latest version, BustAim can trigger 4 types of warnings.
 
-**WARNING_OUT_OF_RANGE_SHOT**
-Every bullet weapon in GTA:SA has a maximum range within which the weapon can be fired.If the player somehow manages to shoot another player beyond this limit then this warning will be issued after it happens a couple of times.This can be due to player having custom weapon.dat or an aimbot or some other hack.
+##### WARNING_OUT_OF_RANGE_SHOT
+ Every bullet weapon in GTA:SA has a maximum range within which the weapon can be fired. If the player somehow manages to shoot another player beyond this limit then this warning will be issued after it happens a couple of times. This happens frequently with players who are using proaim.
 
-**WARNING_RANDOM_AIM**
-If one wants to shoot another player, he has to first aim at the player.If the player doesn't aim at the player but still the bullets hit the victim, this warning is triggered.
+##### WARNING_RANDOM_AIM
+ If one wants to shoot another player, he has to first aim at the player. If the player doesn't aim at the player but the bullets still hit the player then this warning is triggered after it occurs few times continuously. This happens frequently with players who are using proaim.
 
-**WARNING_BACKWARD_SHOT**
-This warning is issued if a player shoots another player couple of times who is behind him.
+##### WARNING_CONTINOUS_SHOTS
+ This warning is issued when each and every bullet shot by player hits another player who is moving. This warning is triggered for almost every aimbot. This warning's sole purpose is to bring to the notice of the online administrators that he could be using an aimbot.
 
-**WARNING_CONTINOUS_SHOTS**
-This warning is issued when each and every bullet shot by player hits another player who is moving.
-
-**WARNING_PROAIM_TELEPORT**
-This warning is raised if a player teleports a player and shoots.The teleport must happen a few times continuously before the warning is raised.
+##### WARNING_PROAIM_TELEPORT
+ This warning is triggered when a player's bullet vector data and the player position data are not consistent. This warning is triggered for players who use proaim.
 
 ##OnPlayerSuspectedForAimbot
 **Definition:**OnPlayerSuspectedForAimbot(playerid,hitid,weaponid,warnings)
@@ -48,16 +41,16 @@ if(warnings & WARNING_RANDOM_AIM)
 }
 ```
 
-Do not use the following code to check warnings
+Do NOT use the following code to check for warnings.
 ```
 if(warnings == WARNING_RANDOM_AIM)
 {
         //Random Aim
 }
 ```
-This will only work when the callback was exclusively called for RANDOM AIM Warning.If more warnings are combined along with RANDOM AIM Warning then this check will fail.
+This will only work when the callback was exclusively called for RANDOM AIM Warning. If the callback was triggered for Random Aim along with other warnings then this check will fail.
 
-To check for multiple warnings, just use the following code
+To check for multiple warnings, use the following code
 ```
 if(warnings & WARNING_RANDOM_AIM && warnings & WARNING_PROAIM_TELEPORT)
 {
@@ -67,6 +60,7 @@ if(warnings & WARNING_RANDOM_AIM && warnings & WARNING_PROAIM_TELEPORT)
 
 **Example Code:**
 ```
+new ids[MAX_PLAYERS]; //Needs to be reset on OnPlayerConnect
 public OnPlayerSuspectedForAimbot(playerid,hitid,weaponid,warnings)
 {
 	new str[144],nme[MAX_PLAYER_NAME],wname[32],Float:Wstats[BUSTAIM_WSTATS_SHOTS];
