@@ -92,11 +92,6 @@ public OnPlayerSuspectedForAimbot(playerid,hitid,weaponid,warnings)
 		format(str,256,"Random Aim Offsets: 1)%f 2)%f 3)%f",Wstats[0],Wstats[1],Wstats[2]);
 		SendClientMessageToAll(-1,str);
 	}
-	if(warnings & WARNING_BACKWARD_SHOT)
-	{
-	    format(str,256,"[%d]%s(%d) shot a player behind him with %s.",ids[playerid],nme,playerid,wname);
-		SendClientMessageToAll(-1,str);
-	}
 	if(warnings & WARNING_CONTINOUS_SHOTS)
 	{
 	    format(str,256,"[%d]%s(%d) has fired 10 shots continously with %s(%d)",ids[playerid],nme,playerid,wname,weaponid);
