@@ -39,9 +39,14 @@ If a player is using proaim, he can use it on the players who are within a fixed
 
 ###How to use profile functions?
 If your owner is good then he will probably have installed commands to get profile information(example code has been given in this thread). There are two types of profiles, namely Weapon Profile and Overall Profile. These profiles contain information which are listed below:•Number of shots fired by a player using a particular weapon
+
 •Number of shots which hit another player
+
 •Number of times player was detected for proaim
+
 •Number of times the player was detected for random aim shots
+
 •Number of times the player was detected for Out of range shots
+
 
 A Weapon Profile has the above information for a particular weapon whereas a complete profile has combined information of all weapons. The total shots fired by all weapons, total shots that hit irrespective of which weapon was used, number of times specific warnings were detected irrespective of the weapon,etc are the information which comes with complete Profile.
